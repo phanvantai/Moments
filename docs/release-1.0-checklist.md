@@ -34,21 +34,22 @@ Do these in order. Each item: write tests → implement → targeted tests → f
 ## Phase B — Store & device
 
 - [x] Privacy policy, support and landing pages written (`littlemark-landing/`, en/vi/ja)
-- [ ] **Host the site** (blocked — needs you): repo `phanvantai/Moments` is private, so GitHub Pages
-  needs a paid plan or a separate public repo. Then add DNS `littlemark CNAME phanvantai.github.io`
-  on Cloudflare (taiphanvan.dev). The listing draft already uses `https://littlemark.taiphanvan.dev/…`
+- [ ] **Host the site**: repo made public (2026-11-27), GitHub Pages deployed via Actions —
+  live at https://phanvantai.github.io/Moments/. Still needs DNS `littlemark CNAME
+  phanvantai.github.io` (DNS-only) on Cloudflare (taiphanvan.dev) for the custom domain.
 - [x] App Store metadata en/vi/ja (`APP_STORE_METADATA.md`) and saved as the Shipdeck listing draft
   (name, subtitle, promo, keywords, description, URLs, copyright, review contact + notes, manual release)
-- [ ] Push the listing draft to App Store Connect (`asc.pushListing`, needs your approval) — after the site is live
-- [ ] Review contact phone number (App Review needs one; not in the draft)
-- [ ] Category: Lifestyle / Photo & Video · Age rating 4+ · App Privacy "Data Not Collected" · Free, all countries · EU trader status
+- [x] Push the listing draft to App Store Connect — store text pushed 2026-11-27; only the 5 review-contact fields remain, held back until contactPhone is set
+- [ ] Review contact phone number (App Review needs one; still missing — the last listing blocker)
+- [x] Category: Lifestyle / Photo & Video · content rights declared · age-rating questionnaire answered (all none) · Free · all countries
+- [ ] App Privacy "Data Not Collected" in App Store Connect (no API — web UI only) · EU trader status
 - [x] Screenshots 6.9" en/vi/ja (`screenshots/appstore/`, taken by `AppStoreScreenshots` UI test)
-- [ ] Upload screenshots to App Store Connect
-- [ ] **Upload build 9** (blocked — needs you): `xcodebuild` has no Apple account ("No Accounts") and no
-  Apple Distribution certificate on this Mac. Either archive in Xcode (Product → Archive → Distribute),
-  or fix the Xcode Cloud workflow "Build main" (it still builds scheme **Moments**; the scheme is now
-  **Littlemark**) and merge `develop` → `main`
-- [ ] Select build 9 for version 1.0 (build 3 attached now has expired)
+- [x] Upload screenshots to App Store Connect (APP_IPHONE_67, en/vi/ja, 2026-11-27)
+- [x] **Upload build 9** (2026-11-27): the "No Accounts" note was stale — the Xcode account was
+  signed in all along. Shared the `Littlemark` scheme, archived with `xcodebuild archive
+  -allowProvisioningUpdates` and uploaded via `-exportArchive` (destination upload).
+  `develop` merged to `main` via PR #6/#7.
+- [x] Select build 9 for version 1.0 (attached 2026-11-27; build 3 expired)
 - [ ] TestFlight on a real device + device QC (launch < 1s, smooth scrolling with hundreds of moments)
 - [ ] Optional: turn off iCloud + Push Notifications on the App ID (the app no longer uses them)
 
